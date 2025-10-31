@@ -31,4 +31,11 @@ public interface MessageRepository extends JpaRepository<Message,Long> {
     Page<User> findChatUsersByUserId(Long userId, Pageable pageable);
 
 
+    @Query("""
+           SELECT m FROM Message m
+           WHERE (m.fromUser.id = :currentUserId AND m.toUser.id = :partnerUserId)
+              OR (m.fromUser.id = :partnerUserId AND m.toUser.id = :currentUserId)
+           ORDER BY m.date ASC
+           """)
+    List<Message> findConversation(Long currentUserId, Long partnerUserId);
 }
