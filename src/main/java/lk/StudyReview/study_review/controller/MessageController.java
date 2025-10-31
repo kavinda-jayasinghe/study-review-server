@@ -65,7 +65,6 @@ public class MessageController {
         List<UserSuggestionDto> suggestions = messageService.suggestUsers();
         return ResponseEntity.ok(new APIResponse<>(ResponseCode.SUCCESS, suggestions));
     }
-
 //    @PostMapping
 //    @PreAuthorize("hasAnyRole('TEACHER','STUDENT')")
 //    public ResponseEntity<APIResponse<MessageResponseDto>> send(@RequestBody Message msg) {
@@ -103,7 +102,6 @@ public class MessageController {
         messageService.delete(id);
         return ResponseEntity.ok(new APIResponse<>(ResponseCode.SUCCESS,  "OK"));
     }
-
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyRole('TEACHER','STUDENT')")
     public ResponseEntity<APIResponse<String>> delete(
